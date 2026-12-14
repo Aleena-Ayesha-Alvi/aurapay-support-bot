@@ -92,7 +92,7 @@ Each chunk is prefixed with its `source_file` and `Section` metadata before it r
 | Layer | Technology |
 |---|---|
 | UI | Streamlit (chat interface) |
-| LLM | GPT-4o mini via [AI Pipe](https://aipipe.org) (OpenAI-compatible), LangChain `ChatOpenAI` |
+| LLM | Gemini (via its OpenAI-compatible API) or GPT-4o mini via [AI Pipe](https://aipipe.org), LangChain `ChatOpenAI` |
 | RAG framework | LangChain (`create_history_aware_retriever`, `create_retrieval_chain`) |
 | Embeddings | `sentence-transformers/all-MiniLM-L6-v2` (runs locally, CPU) |
 | Vector store | FAISS with MMR retrieval |
@@ -147,7 +147,7 @@ The embedding model downloads on first launch.
 ## Deploy to Streamlit Cloud
 
 1. On [share.streamlit.io](https://share.streamlit.io), click **Create app**: repository `aurapay-support-bot`, branch `main`, main file `app.py`.
-2. In **Advanced settings**, choose Python **3.12** and add the secret `AI_PIPE_KEY = "your_aipipe_token"`.
+2. In **Advanced settings**, choose Python **3.12** and add the secret `GEMINI_API_KEY = "your_gemini_key"` (free from Google AI Studio). `AI_PIPE_KEY` also works.
 3. Click **Deploy**. The first boot takes a few minutes while PyTorch and the embedding model install.
 
 ---

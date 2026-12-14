@@ -2,6 +2,7 @@
 import os
 import streamlit as st
 from langchain_openai import ChatOpenAI
+from llm_config import MISSING_KEY_MESSAGE, llm_settings
 from langchain.chains import create_history_aware_retriever, create_retrieval_chain
 from langchain.chains.combine_documents import create_stuff_documents_chain
 from langchain_core.messages import HumanMessage, AIMessage
@@ -36,8 +37,8 @@ with st.sidebar:
 
 st.title("💳 AuraPay Enterprise Support Agent")
 
-if not os.getenv("AI_PIPE_KEY"):
-    st.error("AI_PIPE_KEY is not set. Add it to a `.env` file locally, or to the app's Secrets on Streamlit Cloud.")
+if not llm_settings():
+    st.error(MISSING_KEY_MESSAGE)
     st.stop()
 
 try:
@@ -46,11 +47,9 @@ except Exception as e:
     st.error(f"Initialization Failed: {str(e)}")
     st.stop()
 
-# LLM served via AI Pipe (OpenAI-compatible proxy)
+# LLM via an OpenAI-compatible API (Gemini or AI Pipe)
 llm = ChatOpenAI(
-    model=os.getenv("LLM_MODEL", "gpt-4o-mini"),
-    base_url=os.getenv("LLM_BASE_URL", "https://aipipe.org/openai/v1"),
-    api_key=os.getenv("AI_PIPE_KEY"),
+    **llm_settings(),
     temperature=0,
 )
 
